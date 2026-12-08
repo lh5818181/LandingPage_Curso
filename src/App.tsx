@@ -3,10 +3,11 @@ import { ArrowRight, BookOpen, CheckCircle, Mail, Send, Code, Users, Trophy, Clo
 
 function App() {
   const [email, setEmail] = useState('');
+  const [inscrito, setInscrito] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Email submitted:', email);
+    setInscrito(true);
     setEmail('');
   };
 
@@ -232,6 +233,11 @@ function App() {
               Cadastre-se para receber conteúdos exclusivos e novidades sobre o curso
             </p>
           </div>
+          {inscrito ? (
+            <p className="bg-white text-black px-6 py-4 rounded-full font-semibold" role="status">
+              Inscrição recebida! Fique de olho no seu e-mail.
+            </p>
+          ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="relative">
               <input
@@ -250,6 +256,7 @@ function App() {
               </button>
             </div>
           </form>
+          )}
         </div>
       </section>
     </div>
